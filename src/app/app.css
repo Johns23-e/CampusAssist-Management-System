@@ -1,0 +1,142 @@
+/* MAIN PAGE */
+.page {
+  height: 100vh;
+  display: flex;
+  padding: 0 70px;
+  background: url("https://i.ibb.co/7N0rPFT/motorcycle-background-hd.jpg") 
+              no-repeat center center/cover;
+  position: relative;
+  color: white;
+}
+
+/* Dark gradient overlay */
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(0,0,0,0.75),
+    rgba(0,0,0,0.45)
+  );
+}
+
+/* LEFT PANEL */
+.left-panel {
+  flex: 1;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.left-panel h1 {
+  font-size: 70px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  text-shadow: 0 0 20px black;
+}
+
+.left-panel .description {
+  margin-top: 10px;
+  max-width: 420px;
+  opacity: 0.9;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+/* SOCIAL ICONS */
+.social-icons i {
+  margin-top: 30px;
+  margin-right: 18px;
+  font-size: 26px;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: 0.3s;
+}
+
+.social-icons i:hover {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+/* RIGHT PANEL */
+.right-panel {
+  width: 360px;
+  z-index: 2;
+  background: rgba(0,0,0,0.55);
+  padding: 40px;
+  border-radius: 18px;
+  box-shadow: 0 0 25px rgba(255,0,0,0.55);
+  backdrop-filter: blur(10px);
+  margin: auto 0;
+}
+
+.right-panel h2 {
+  margin-bottom: 20px;
+  font-size: 32px;
+  font-weight: bold;
+  color: #ff3b3b;
+}
+
+/* LABELS */
+label {
+  margin-top: 15px;
+  font-size: 15px;
+  display: block;
+}
+
+/* INPUTS */
+input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border-radius: 8px;
+  border: none;
+  font-size: 15px;
+  background: #f7f7f7;
+}
+
+/* BUTTONS */
+.toggle-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  background: #333;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.login-btn {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  background: #ff2d2d;
+  font-size: 18px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  background: #cc0000;
+  transform: scale(1.04);
+}
+
+.message {
+  margin-top: 15px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #fffcc4;
+}
+
+.footer {
+  margin-top: 25px;
+  opacity: 0.75;
+  font-size: 12px;
+}
