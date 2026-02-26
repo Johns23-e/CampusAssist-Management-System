@@ -1,142 +1,325 @@
-/* MAIN PAGE */
-.page {
+/* FULL BACKGROUND */
+.bg {
   height: 100vh;
+  width: 100%;
+  background: url("/system.jpg") center/cover no-repeat;
   display: flex;
-  padding: 0 70px;
-  background: url("https://i.ibb.co/7N0rPFT/motorcycle-background-hd.jpg") 
-              no-repeat center center/cover;
-  position: relative;
-  color: white;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  backdrop-filter: blur(3px);
 }
 
-/* Dark gradient overlay */
-.page::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to right,
-    rgba(0,0,0,0.75),
-    rgba(0,0,0,0.45)
-  );
+/* FLOATING CARD WRAPPER */
+.card-wrapper {
+  width: 55%;
+  max-width: 950px;
+  height: 480px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 14px;
+  display: flex;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+  overflow: hidden;
+  animation: fadeUp 0.6s ease-out;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* LEFT PANEL */
-.left-panel {
-  flex: 1;
-  z-index: 2;
+.left-section {
+  width: 45%;
+  position: relative;
+  padding: 0; /* remove extra padding */
+  display: block; /* use block for top alignment */
+}
+
+/* BACKGROUND IMAGE */
+.left-section .bg-image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+/* HEADER: LOGO + UNIVERSITY NAME at top-left */
+.header-top {
+  position: relative;
+  z-index: 1;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  padding: 20px 25px 0 25px; /* top padding from panel edge */
+  color: white;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+  margin: 0;
 }
 
-.left-panel h1 {
-  font-size: 70px;
+.header-top .logo {
+  width: 60px;
+  height: 60px;
+}
+
+.header-top .university-name {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* CAMPUSASSIST TITLE + TAGLINE BELOW HEADER */
+.center-text {
+  position: relative;
+  z-index: 1;
+  color: #000; /* dark black */
   font-weight: 800;
-  line-height: 1.1;
-  margin-bottom: 20px;
-  text-shadow: 0 0 20px black;
+  padding: 15px 20px; /* add some padding */
+  margin-top: 20px; 
+  background-color: rgba(255,255,255,0.7); /* semi-transparent white bg for contrast */
+  border-radius: 6px; /* slightly rounded corners */
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3); /* subtle shadow for extra visibility */
 }
 
-.left-panel .description {
-  margin-top: 10px;
-  max-width: 420px;
+.center-text h1 {
+  font-size: 40px; /* slightly larger */
+  margin: 0;
+  font-weight: 800;
+}
+
+.center-text p {
+  font-size: 16px;
+  margin: 0;
   opacity: 0.9;
-  font-size: 18px;
-  line-height: 1.5;
 }
 
-/* SOCIAL ICONS */
-.social-icons i {
-  margin-top: 30px;
-  margin-right: 18px;
-  font-size: 26px;
-  cursor: pointer;
-  opacity: 0.8;
-  transition: 0.3s;
+/* RIGHT SIDE LOGIN PANEL */
+.right-section {
+  width: 55%;
+  background: white;
+  padding: 45px;
 }
 
-.social-icons i:hover {
-  opacity: 1;
-  transform: scale(1.15);
+.title {
+  font-size: 28px;
+  margin-bottom: 25px;
+  font-weight: 700;
+  color: #cc0000;
 }
 
-/* RIGHT PANEL */
-.right-panel {
-  width: 360px;
-  z-index: 2;
-  background: rgba(0,0,0,0.55);
-  padding: 40px;
-  border-radius: 18px;
-  box-shadow: 0 0 25px rgba(255,0,0,0.55);
-  backdrop-filter: blur(10px);
-  margin: auto 0;
-}
-
-.right-panel h2 {
+/* INPUT + LABELS */
+.form-group {
   margin-bottom: 20px;
-  font-size: 32px;
-  font-weight: bold;
-  color: #ff3b3b;
 }
 
-/* LABELS */
 label {
-  margin-top: 15px;
-  font-size: 15px;
   display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 14px;
 }
 
-/* INPUTS */
 input {
   width: 100%;
-  padding: 12px;
-  margin-top: 6px;
-  border-radius: 8px;
-  border: none;
-  font-size: 15px;
-  background: #f7f7f7;
-}
-
-/* BUTTONS */
-.toggle-btn {
-  width: 100%;
-  margin-top: 10px;
-  padding: 10px;
-  background: #333;
-  color: white;
-  border: 1px solid #555;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.login-btn {
-  width: 100%;
-  margin-top: 15px;
-  padding: 12px;
-  background: #ff2d2d;
-  font-size: 18px;
-  border: none;
-  border-radius: 8px;
-  color: white;
-  cursor: pointer;
+  padding: 13px;
+  border: 1px solid #dcdcdc;
+  border-radius: 6px;
   transition: 0.3s;
+  background: #f8f9ff;
+  font-size: 14px;
 }
 
-.login-btn:hover {
+input:focus {
+  border-color: #cc0000;
+  box-shadow: 0 0 8px rgba(204,0,0,0.25);
+  outline: none;
+  background: white;
+}
+
+/* PASSWORD TOGGLE */
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper .toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+/* LOGIN BUTTON */
+.btn-login {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
   background: #cc0000;
-  transform: scale(1.04);
+  color: white;
+  font-size: 17px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.25s;
+  font-weight: 600;
+}
+
+.btn-login:hover {
+  background: #a40000;
+  transform: scale(1.02);
+}
+
+/* BOTTOM LINKS */
+.low-links {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.low-links a {
+  color: #cc0000;
+  cursor: pointer;
+}
+
+/* TERMS TEXT */
+.terms {
+  margin-top: 15px;
+  font-size: 12px;
+  color: #444;
+  line-height: 1.4;
 }
 
 .message {
-  margin-top: 15px;
-  font-size: 16px;
-  font-weight: bold;
-  color: #fffcc4;
+  margin-top: 10px;
+  color: #cc0000;
+  font-weight: 600;
+  text-align: center;
 }
 
-.footer {
-  margin-top: 25px;
-  opacity: 0.75;
+/* Logged-in header */
+.logged-in-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.btn-logout {
+  padding: 8px 14px;
+  background: #555;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.btn-logout:hover {
+  background: #333;
+}
+
+.section-title {
+  margin-top: 10px;
+  margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.section-title.with-top-margin {
+  margin-top: 20px;
+}
+
+.complaints-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.complaints-table th,
+.complaints-table td {
+  border: 1px solid #e0e0e0;
+  padding: 6px 8px;
+  text-align: left;
+}
+
+.complaints-table th {
+  background-color: #f5f5f5;
+}
+
+.no-data {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #666;
+}
+
+.btn-small {
+  padding: 6px 10px;
   font-size: 12px;
+  border: none;
+  border-radius: 4px;
+  background-color: #cc0000;
+  color: #fff;
+  cursor: pointer;
+}
+
+.btn-small:hover {
+  background-color: #a40000;
+}
+
+.btn-small.secondary {
+  background-color: #555;
+}
+
+.btn-small.secondary:hover {
+  background-color: #333;
+}
+
+.analytics-cards {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.analytics-card {
+  flex: 1;
+  background-color: #f5f5f5;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.analytics-card .label {
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.analytics-card .value {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.report-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.report-controls label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 0;
 }

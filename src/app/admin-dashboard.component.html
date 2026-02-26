@@ -1,0 +1,468 @@
+<div class="admin-layout d-flex">
+  <!-- Sidebar -->
+  <nav class="sidebar d-flex flex-column">
+    <div class="sidebar-brand mb-3">
+      <div class="brand-logo bg-maroon text-white rounded-circle d-flex align-items-center justify-content-center">
+        CA
+      </div>
+      <div class="brand-text">
+        <h5 class="mb-0">CampusAssist</h5>
+        <small>Admin Panel</small>
+      </div>
+    </div>
+
+    <ul class="nav flex-column sidebar-menu flex-grow-1">
+      <li class="nav-item">
+        <button
+          class="nav-link btn btn-link text-start w-100"
+          [ngClass]="{ active: activeSection === 'dashboard' }"
+          (click)="setSection('dashboard')"
+        >
+          Dashboard
+        </button>
+      </li>
+      <li class="nav-item">
+        <button
+          class="nav-link btn btn-link text-start w-100"
+          [ngClass]="{ active: activeSection === 'complaints' }"
+          (click)="setSection('complaints')"
+        >
+          Manage Complaints
+        </button>
+      </li>
+      <li class="nav-item">
+        <button
+          class="nav-link btn btn-link text-start w-100"
+          [ngClass]="{ active: activeSection === 'reports' }"
+          (click)="setSection('reports')"
+        >
+          Reports
+        </button>
+      </li>
+      <li class="nav-item">
+        <button
+          class="nav-link btn btn-link text-start w-100"
+          [ngClass]="{ active: activeSection === 'users' }"
+          (click)="setSection('users')"
+        >
+          Users
+        </button>
+      </li>
+      <li class="nav-item">
+        <button
+          class="nav-link btn btn-link text-start w-100"
+          [ngClass]="{ active: activeSection === 'settings' }"
+          (click)="setSection('settings')"
+        >
+          Settings
+        </button>
+      </li>
+      <li class="nav-item mt-auto">
+        <button class="btn btn-outline-light w-100" (click)="logout()">Logout</button>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Main content -->
+  <div class="main flex-grow-1 d-flex flex-column">
+    <!-- Top navbar -->
+    <header class="topbar d-flex align-items-center justify-content-between px-4">
+      <div>
+        <h4 class="mb-0">Admin Dashboard</h4>
+        <small class="text-muted">Welcome, {{ currentUser?.fullName }}</small>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <span class="badge bg-maroon text-white">ADMIN</span>
+      </div>
+    </header>
+
+    <!-- Content area -->
+    <main class="content flex-grow-1 p-4">
+      <!-- DASHBOARD + MANAGE COMPLAINTS -->
+      <ng-container *ngIf="activeSection === 'dashboard' || activeSection === 'complaints'">
+      <!-- Stats row -->
+      <div class="row g-3 mb-4" *ngIf="activeSection === 'dashboard'">
+        <div class="col-12 col-md-4">
+          <div class="card stat-card">
+            <div class="card-body">
+              <p class="text-muted mb-1">Total Complaints</p>
+              <h3 class="mb-0">{{ totalComplaints }}</h3>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="card stat-card">
+            <div class="card-body">
+              <p class="text-muted mb-1">Open Complaints</p>
+              <h3 class="mb-0">{{ openComplaints }}</h3>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="card stat-card">
+            <div class="card-body">
+              <p class="text-muted mb-1">Resolved Complaints</p>
+              <h3 class="mb-0">{{ resolvedComplaints }}</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters + actions (also used for exports) -->
+      <div class="card mb-3" *ngIf="isDashboardOrReports()">
+        <div class="card-body d-flex flex-column flex-md-row align-items-md-end gap-3">
+          <div class="me-md-3">
+            <label class="form-label mb-1">From</label>
+            <input type="date" class="form-control" [(ngModel)]="reportFrom">
+          </div>
+          <div class="me-md-3">
+            <label class="form-label mb-1">To</label>
+            <input type="date" class="form-control" [(ngModel)]="reportTo">
+          </div>
+          <div class="ms-md-auto d-flex gap-2">
+            <button class="btn btn-outline-secondary" (click)="downloadReport('csv')">
+              Download CSV
+            </button>
+            <button class="btn btn-maroon text-white" (click)="downloadReport('pdf')">
+              Download PDF
+            </button>
+          </div>
+        </div>
+        <div class="card-footer" *ngIf="reportError">
+          <small class="text-danger">{{ reportError }}</small>
+        </div>
+      </div>
+
+      <!-- Complaints table -->
+      <div class="card" *ngIf="activeSection === 'dashboard' || activeSection === 'complaints'">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h5 class="mb-0">Complaints List</h5>
+          <small class="text-muted" *ngIf="isLoadingComplaints">Loading complaints…</small>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Title</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Priority</th>
+                  <th scope="col" class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Dummy sample row (will be replaced when data loads) -->
+                <tr *ngIf="!complaints.length && !isLoadingComplaints">
+                  <td>1001</td>
+                  <td>Sample facility issue</td>
+                  <td><span class="badge bg-warning text-dark">PENDING</span></td>
+                  <td><span class="badge bg-danger">HIGH</span></td>
+                  <td class="text-end">
+                    <button class="btn btn-sm btn-outline-secondary" disabled>
+                      Update
+                    </button>
+                  </td>
+                </tr>
+
+                <tr *ngFor="let c of complaints">
+                  <td>{{ c.id }}</td>
+                  <td>{{ c.title }}</td>
+                  <td>
+                    <select class="form-select form-select-sm w-auto d-inline-block" [(ngModel)]="c.currentStatus">
+                      <option value="PENDING">Pending</option>
+                      <option value="IN_REVIEW">In Review</option>
+                      <option value="IN_PROGRESS">In Progress</option>
+                      <option value="RESOLVED">Resolved</option>
+                      <option value="CLOSED">Closed</option>
+                    </select>
+                  </td>
+                  <td>
+                    <span
+                      class="badge"
+                      [ngClass]="{
+                        'bg-success': c.priority === 'LOW',
+                        'bg-warning text-dark': c.priority === 'MEDIUM',
+                        'bg-danger': c.priority === 'HIGH'
+                      }"
+                    >
+                      {{ c.priority }}
+                    </span>
+                  </td>
+                  <td class="text-end">
+                    <button class="btn btn-sm btn-maroon text-white" (click)="adminUpdateComplaintStatus(c)">
+                      Update
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card-footer" *ngIf="complaintError">
+          <small class="text-danger">{{ complaintError }}</small>
+        </div>
+      </div>
+      </ng-container>
+
+      <!-- REPORTS (graph-style summary table) -->
+      <ng-container *ngIf="activeSection === 'reports'">
+        <div class="card">
+          <div class="card-header d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
+            <div>
+              <h5 class="mb-0">Complaints Over Time</h5>
+              <small class="text-muted">Grouped by {{ graphGranularity }}</small>
+            </div>
+            <div class="d-flex gap-2">
+              <button
+                class="btn btn-sm"
+                [ngClass]="graphGranularity === 'day' ? 'btn-maroon text-white' : 'btn-outline-secondary'"
+                (click)="graphGranularity = 'day'; loadGraphData()"
+              >
+                Day
+              </button>
+              <button
+                class="btn btn-sm"
+                [ngClass]="graphGranularity === 'month' ? 'btn-maroon text-white' : 'btn-outline-secondary'"
+                (click)="graphGranularity = 'month'; loadGraphData()"
+              >
+                Month
+              </button>
+              <button
+                class="btn btn-sm"
+                [ngClass]="graphGranularity === 'year' ? 'btn-maroon text-white' : 'btn-outline-secondary'"
+                (click)="graphGranularity = 'year'; loadGraphData()"
+              >
+                Year
+              </button>
+            </div>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-striped mb-0 align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>Period</th>
+                    <th>Total</th>
+                    <th>Resolved</th>
+                    <th>Open</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngIf="!graphData.length">
+                    <td colspan="4" class="text-center text-muted py-3">
+                      No data for the selected range yet.
+                    </td>
+                  </tr>
+                  <tr *ngFor="let row of graphData">
+                    <td>{{ row.period }}</td>
+                    <td>{{ row.total }}</td>
+                    <td>{{ row.resolved }}</td>
+                    <td>{{ row.open }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+
+      <!-- USERS -->
+      <ng-container *ngIf="activeSection === 'users'">
+        <div class="row g-3">
+          <div class="col-12 col-lg-5">
+            <div class="card h-100">
+              <div class="card-header">
+                <h5 class="mb-0">Create Admin User</h5>
+              </div>
+              <div class="card-body">
+                <div class="mb-3">
+                  <label class="form-label">Full Name</label>
+                  <input class="form-control" [(ngModel)]="newAdminName" placeholder="Admin full name">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Email</label>
+                  <input class="form-control" [(ngModel)]="newAdminEmail" placeholder="admin@example.com">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Password</label>
+                  <input type="password" class="form-control" [(ngModel)]="newAdminPassword">
+                </div>
+                <button class="btn btn-maroon text-white w-100" (click)="createAdmin()">
+                  Create Admin
+                </button>
+                <p class="text-danger mt-2" *ngIf="usersError">{{ usersError }}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-7">
+            <div class="card h-100">
+              <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Users</h5>
+                <small class="text-muted" *ngIf="usersLoading">Loading…</small>
+              </div>
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="table table-hover mb-0 align-middle">
+                    <thead class="table-light">
+                      <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngIf="!users.length && !usersLoading">
+                        <td colspan="6" class="text-center text-muted py-3">
+                          No users found.
+                        </td>
+                      </tr>
+                      <tr *ngFor="let u of users">
+                        <td>{{ u.id }}</td>
+                        <td>{{ u.fullName }}</td>
+                        <td>{{ u.email }}</td>
+                        <td>
+                          <span class="badge" [ngClass]="u.role === 'ADMIN' ? 'bg-maroon text-white' : 'bg-secondary'">
+                            {{ u.role }}
+                          </span>
+                        </td>
+                        <td>
+                          <span
+                            class="badge"
+                            [ngClass]="u.is_active ? 'bg-success' : 'bg-danger'"
+                          >
+                            {{ u.is_active ? 'Active' : 'Inactive' }}
+                          </span>
+                        </td>
+                        <td class="text-end">
+                          <button
+                            class="btn btn-sm btn-outline-secondary"
+                            (click)="toggleUserActive(u)"
+                          >
+                            {{ u.is_active ? 'Deactivate' : 'Activate' }}
+                          </button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+
+      <!-- SETTINGS -->
+      <ng-container *ngIf="activeSection === 'settings'">
+        <div class="row g-3">
+          <div class="col-12 col-lg-6">
+            <div class="card h-100">
+              <div class="card-header">
+                <h5 class="mb-0">Departments</h5>
+              </div>
+              <div class="card-body">
+                <div class="row g-2 mb-3">
+                  <div class="col-6">
+                    <input
+                      class="form-control"
+                      [(ngModel)]="newDepartmentName"
+                      placeholder="Department name">
+                  </div>
+                  <div class="col-4">
+                    <input
+                      class="form-control"
+                      [(ngModel)]="newDepartmentCode"
+                      placeholder="Code">
+                  </div>
+                  <div class="col-2 d-grid">
+                    <button class="btn btn-maroon text-white" (click)="addDepartment()">
+                      Add
+                    </button>
+                  </div>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-sm mb-0">
+                    <thead>
+                      <tr>
+                        <th>Name</th>
+                        <th>Code</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngIf="!departments.length && !settingsLoading">
+                        <td colspan="2" class="text-muted text-center py-2">
+                          No departments configured.
+                        </td>
+                      </tr>
+                      <tr *ngFor="let d of departments">
+                        <td>{{ d.name }}</td>
+                        <td>{{ d.code }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-6">
+            <div class="card h-100">
+              <div class="card-header">
+                <h5 class="mb-0">Categories</h5>
+              </div>
+              <div class="card-body">
+                <div class="row g-2 mb-3">
+                  <div class="col-4">
+                    <input
+                      class="form-control"
+                      [(ngModel)]="newCategoryName"
+                      placeholder="Category name">
+                  </div>
+                  <div class="col-6">
+                    <input
+                      class="form-control"
+                      [(ngModel)]="newCategoryDescription"
+                      placeholder="Description (optional)">
+                  </div>
+                  <div class="col-2 d-grid">
+                    <button class="btn btn-maroon text-white" (click)="addCategory()">
+                      Add
+                    </button>
+                  </div>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-sm mb-0">
+                    <thead>
+                      <tr>
+                        <th>Name</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngIf="!categories.length && !settingsLoading">
+                        <td colspan="2" class="text-muted text-center py-2">
+                          No categories configured.
+                        </td>
+                      </tr>
+                      <tr *ngFor="let c of categories">
+                        <td>{{ c.name }}</td>
+                        <td>{{ c.description }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="text-danger mt-3" *ngIf="settingsError">{{ settingsError }}</p>
+      </ng-container>
+    </main>
+  </div>
+</div>
+
+

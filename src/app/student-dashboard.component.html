@@ -1,0 +1,155 @@
+<div class="student-layout d-flex">
+  <!-- Sidebar -->
+  <nav class="sidebar d-flex flex-column">
+    <div class="sidebar-brand mb-3">
+      <div class="brand-logo bg-maroon text-white rounded-circle d-flex align-items-center justify-content-center">
+        CA
+      </div>
+      <div class="brand-text">
+        <h5 class="mb-0">CampusAssist</h5>
+        <small>Student Portal</small>
+      </div>
+    </div>
+
+    <ul class="nav flex-column sidebar-menu flex-grow-1">
+      <li class="nav-item">
+        <a class="nav-link active" href="#">Dashboard</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Submit Complaint</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">My Complaints</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Settings</a>
+      </li>
+      <li class="nav-item mt-auto">
+        <button class="btn btn-outline-light w-100" (click)="logout()">Logout</button>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Main content -->
+  <div class="main flex-grow-1 d-flex flex-column">
+    <!-- Top navbar -->
+    <header class="topbar d-flex align-items-center justify-content-between px-4">
+      <div>
+        <h4 class="mb-0">Student Dashboard</h4>
+        <small class="text-muted">Welcome, {{ currentUser?.fullName || currentUser?.studentId }}</small>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <span class="badge bg-maroon text-white">STUDENT</span>
+      </div>
+    </header>
+
+    <!-- Content area -->
+    <main class="content flex-grow-1 p-4">
+      <div class="row g-4">
+        <!-- Submit complaint -->
+        <div class="col-12 col-lg-5">
+          <div class="card h-100">
+            <div class="card-header">
+              <h5 class="mb-0">Submit a Complaint</h5>
+            </div>
+            <div class="card-body">
+              <div class="mb-3">
+                <label class="form-label">Title</label>
+                <input type="text" class="form-control" [(ngModel)]="complaintTitle" placeholder="Short summary of your concern">
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea
+                  class="form-control"
+                  [(ngModel)]="complaintDescription"
+                  rows="4"
+                  placeholder="Describe your concern in detail"></textarea>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Priority</label>
+                <select class="form-select" [(ngModel)]="complaintPriority">
+                  <option value="LOW">Low</option>
+                  <option value="MEDIUM">Medium</option>
+                  <option value="HIGH">High</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Attachments (Images/PDF)</label>
+                <input type="file" class="form-control" multiple (change)="onFilesSelected($event)">
+              </div>
+              <button class="btn btn-maroon text-white w-100" (click)="submitComplaint()">
+                Submit Complaint
+              </button>
+              <p class="text-danger mt-2" *ngIf="complaintError">{{ complaintError }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- My complaints -->
+        <div class="col-12 col-lg-7">
+          <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h5 class="mb-0">My Complaints</h5>
+              <small class="text-muted" *ngIf="isLoadingComplaints">Loading…</small>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                  <thead class="table-light">
+                    <tr>
+                      <th scope="col">ID</th>
+                      <th scope="col">Title</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Priority</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- Dummy row if no data yet -->
+                    <tr *ngIf="!complaints.length && !isLoadingComplaints">
+                      <td>2001</td>
+                      <td>Sample submitted complaint</td>
+                      <td><span class="badge bg-warning text-dark">PENDING</span></td>
+                      <td><span class="badge bg-info text-dark">MEDIUM</span></td>
+                    </tr>
+                    <tr *ngFor="let c of complaints">
+                      <td>{{ c.id }}</td>
+                      <td>{{ c.title }}</td>
+                      <td>
+                        <span
+                          class="badge"
+                          [ngClass]="{
+                            'bg-secondary': c.currentStatus === 'PENDING',
+                            'bg-info text-dark': c.currentStatus === 'IN_REVIEW',
+                            'bg-warning text-dark': c.currentStatus === 'IN_PROGRESS',
+                            'bg-success': c.currentStatus === 'RESOLVED',
+                            'bg-dark': c.currentStatus === 'CLOSED'
+                          }"
+                        >
+                          {{ c.currentStatus }}
+                        </span>
+                      </td>
+                      <td>
+                        <span
+                          class="badge"
+                          [ngClass]="{
+                            'bg-success': c.priority === 'LOW',
+                            'bg-warning text-dark': c.priority === 'MEDIUM',
+                            'bg-danger': c.priority === 'HIGH'
+                          }"
+                        >
+                          {{ c.priority }}
+                        </span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+

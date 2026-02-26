@@ -1,0 +1,73 @@
+.admin-layout {
+  min-height: 100vh;
+  background-color: #f4f6f9;
+}
+
+.sidebar {
+  width: 260px;
+  background-color: #5a0015; /* Maroon */
+  color: #fff;
+  padding: 1.5rem 1rem;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  font-weight: 700;
+}
+
+.sidebar-menu .nav-link {
+  color: #f1dfe4;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  font-size: 0.95rem;
+}
+
+.sidebar-menu .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+.sidebar-menu .nav-link.active {
+  background-color: #ffffff;
+  color: #5a0015;
+  font-weight: 600;
+}
+
+.topbar {
+  height: 64px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e1e4eb;
+}
+
+.content {
+  background-color: #f4f6f9;
+}
+
+.stat-card {
+  border: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.btn-maroon {
+  background-color: #5a0015;
+  border-color: #5a0015;
+}
+
+.btn-maroon:hover {
+  background-color: #7a1227;
+  border-color: #7a1227;
+}
+
+@media (max-width: 767.98px) {
+  .sidebar {
+    width: 220px;
+  }
+}
+

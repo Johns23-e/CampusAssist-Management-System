@@ -1,0 +1,62 @@
+<div class="bg">
+  <div class="card-wrapper">
+    <div class="left-section">
+      <img src="/system.jpg" alt="CampusAssist Image" class="bg-image">
+
+      <div class="header-top">
+        <img src="/EVSU.png" alt="CampusAssist Logo" class="logo">
+        <h2 class="university-name">EASTERN VISAYAS STATE UNIVERSITY - DULAG CAMPUS</h2>
+      </div>
+
+      <div class="center-text">
+        <h1>CAMPUSASSIST</h1>
+        <p>Your Smart Campus Companion</p>
+      </div>
+    </div>
+
+    <div class="right-section">
+      <h2 class="title">Sign In</h2>
+
+      <div class="form-group">
+        <label>Student ID or Email</label>
+        <input type="text" [(ngModel)]="username" placeholder="2023-00123">
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <div class="password-wrapper">
+          <input
+            [type]="passwordVisible ? 'text' : 'password'"
+            [(ngModel)]="password"
+            placeholder="Enter Password">
+          <span class="toggle" (click)="passwordVisible = !passwordVisible">
+            <svg *ngIf="!passwordVisible" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="#cc0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <svg *ngIf="passwordVisible" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="#cc0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a20.64 20.64 0 0 1 5.06-6.06M1 1l22 22"/>
+              <path d="M10.58 10.58a3 3 0 0 0 4.24 4.24"/>
+            </svg>
+          </span>
+        </div>
+      </div>
+
+      <button class="btn-login" (click)="login()" [disabled]="isLoggingIn">
+        {{ isLoggingIn ? 'Signing in...' : 'Login' }}
+      </button>
+
+      <div class="low-links">
+        <a>Forgot Password?</a>
+        <a>Register</a>
+      </div>
+
+      <p class="terms">
+        By signing in, you agree to the CampusAssist Terms & Privacy Policy.
+      </p>
+
+      <p class="message" *ngIf="message">{{ message }}</p>
+    </div>
+  </div>
+</div>
+
